@@ -1,0 +1,165 @@
+declaración de accesibilidad
+mxm
+videos
+podcast
+newsletters
+juegos
+consultas
+
+secciones
+el universal
+nuestros sitios
+multimedia
+servicios
+club el universal
+experiencias el universal
+aviso oportuno
+declaración de accesibilidad
+internet es una herramienta indispensable para combatir la inequidad y
+para acelerar el desarrollo sostenible , por lo que asegurar el acceso
+universal a esta herramienta es y seguirá siendo una prioridad para el
+universal compañía periodística nacional , s . a . de c . v . , con el
+objetivo de que la información de la web siempre pueda ser consultada
+de un modo significativo por todos los sectores de la población .
+el sitio de internet
+www . eluniversal . com . mx
+está construido con el objetivo de facilitar el acceso universal para
+todas las personas que lo consulten , independientemente de sus capacidades
+físicas , sensoriales o intelectuales , así como del contexto técnico de
+su uso tipo de dispositivo , programa informático , velocidad de la conexión ,
+condiciones ambientales , etc . .
+la accesibilidad web engloba a personas con diferentes discapacidades :
+visual , auditiva , motora , cognitiva o neurológica , así como a adultos
+mayores y personas poco familiarizadas con el uso de internet .
+trabajamos con el objetivo de adaptar el sitio a las recomendaciones
+del consorcio mundial de la web wc . dichas recomendaciones se
+establecen en las pautas de accesibilidad al contenido de la web
+wcag en su versión . , las cuales son referidas en el acuerdo por
+el que se establecen las disposiciones generales de accesibilidad web
+que deben observar las dependencias y entidades de la administración
+pública federal .
+nombre : el universal compañía periodística nacional s . a . de c . v .
+sitio web :
+www . eluniversal . com . mx
+pautas de accesibilidad :
+las imágenes que transmiten información relevante ,
+cuentan con textos alternativos equivalentes .
+los
+videos pregrabados ofrecen una descripción textual o auditiva .
+
+los enlaces , íconos y botones cuentan con texto descriptivo .
+el marcado semántico se utiliza apropiadamente .
+los formularios cuentan con descripciones claras .
+los contenidos en movimiento se pueden controlar
+por el usuario .
+el sitio es navegable utilizando
+el teclado .
+los contrastes de color son adecuados .
+la estructura del sitio y sus niveles de encabezados
+son comprensibles y predecibles .
+el sitio es
+compatible con herramientas de asistencia tecnológica utilizadas por personas
+con discapacidad .
+el sitio es compatible con
+tecnologías utilizadas por los usuarios , como versiones y tipos de navegadores
+web internet explorer , google chrome , firefox , safari , edge .
+debido a que es
+www . eluniversal . com . mx
+de amplia cobertura y gradualmente integra los sitios web de las propiedades
+de el universal compañía periodística nacional s . a . de c . v . , es responsabilidad
+de éstas cumplir con las pautas de accesibilidad en el contenido de sus
+sitios web que ya fueron integrados a
+www . eluniversal . com . mx
+así como los que gradualmente se migrarán a dicho sitio en términos de
+las disposiciones jurídicas aplicables .
+la pagina principal del portal
+www . eluniversal . com . mx
+cumple con el estándar aa de accesibilidad wcag . , así como las más de
+, fichas de trámites y servicios publicadas .
+estándar de accesibilidad : wcag . .
+nivel de conformidad :
+trabajamos para dar cumplimiento al nivel
+de conformidad aa de las pautas de accesibilidad para el contenido web
+wcag . .
+en la siguiente liga puedes consultar las pautas de accesibilidad para
+el contenido web wcag . : .
+http : www . w . orgtrrecwcag
+las tecnologías utilizadas compatibles con la accesibilidad de las que
+se depende para acceder al sitio son : html y css .
+contacto : si encuentras algún problema o quieres hacer cualquier
+sugerencia relacionada con la accesibilidad de este sitio web , por
+favor , contáctanos a través del correo electrónico
+jesus . guerraeluniversal . com . mx
+fecha de última actualización de la declaración de
+accesibilidad :
+de marzo de .
+secciones
+nación
+corte .
+mujeres a seguir
+periodismo de investigación
+el uni explica
+gabinete de sheinbaum
+mundo
+donald trump
+metropoli
+estados
+narcotráfico
+opinión
+cartones
+economía
+universal deportes
+espectáculos
+cultura
+confabulario
+tendencias
+ciencia y salud
+mxm
+techbit
+menú
+de última
+destinos
+autopistas
+consultas
+suplementos
+clase
+techbit
+menú
+de última
+destinos
+autopistas
+tiempo de relojes
+verticales
+generación universitaria
+el gráfico
+desports
+dedinero
+viveusa
+sumédico
+aviso oportuno
+juegos
+descubre y compra
+pasatiempos
+obituarios
+locales
+edomex
+oaxaca
+puebla
+hidalgo
+querétaro
+san luis potosí
+redes sociales
+suscríbete
+miembro del grupo de diarios de américa
+nuestras apps
+directorio
+consejo editorial consultivo
+código de ética
+violencia
+publicidad
+aviso de privacidad
+historia
+declaración de accesibilidad
+términos y condiciones
+contacto
+copyright todos los derechos reservados el universal , compañía periodística nacional . de no existir previa autorización , queda expresamente prohibida la publicación , retransmisión , edición y cualquier otro uso de los contenidos

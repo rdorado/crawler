@@ -1,0 +1,160 @@
+Option 1: Using an array for a fixed character set (e.g., 'a'-'z')
+This implementation is optimal for a known, small alphabet like lowercase English letters. It provides the best performance due to minimal lookup overhead. 
+cpp
+
+#include <array>
+#include <iostream>
+#include <memory>
+#include <string>
+
+// Number of children for each node (26 for 'a'-'z')
+constexpr int ALPHABET_SIZE = 26;
+
+// A node in the trie
+class TrieNode {
+public:
+    std::array<std::unique_ptr<TrieNode>, ALPHABET_SIZE> children;
+    bool isEndOfWord;
+
+    TrieNode() : isEndOfWord(false) {}
+};
+
+class Trie {
+private:
+    std::unique_ptr<TrieNode> root;
+
+public:
+    Trie() : root(std::make_unique<TrieNode>()) {}
+
+    // Inserts a word into the trie
+    void insert(const std::string& word) {
+        TrieNode* current = root.get();
+        for (char c : word) {
+            int index = c - 'a';
+            if (!current->children[index]) {
+                current->children[index] = std::make_unique<TrieNode>();
+            }
+            current = current->children[index].get();
+        }
+        current->isEndOfWord = true;
+    }
+
+    // Searches for a word in the trie
+    bool search(const std::string& word) const {
+        TrieNode* current = root.get();
+        for (char c : word) {
+            int index = c - 'a';
+            if (!current->children[index]) {
+                return false;
+            }
+            current = current->children[index].get();
+        }
+        return current != nullptr && current->isEndOfWord;
+    }
+
+    // Checks if any word in the trie starts with the given prefix
+    bool startsWith(const std::string& prefix) const {
+        TrieNode* current = root.get();
+        for (char c : prefix) {
+            int index = c - 'a';
+            if (!current->children[index]) {
+                return false;
+            }
+            current = current->children[index].get();
+        }
+        return true;
+    }
+};
+
+Use code with caution.
+Option 2: Using std::unordered_map for a flexible character set
+This implementation uses less memory for sparse tries (many nodes with few children) or when the character set is large, such as supporting Unicode or full ASCII. 
+cpp
+
+#include <iostream>
+#include <memory>
+#include <string>
+#include <unordered_map>
+
+class TrieNode {
+public:
+    std::unordered_map<char, std::unique_ptr<TrieNode>> children;
+    bool isEndOfWord;
+
+    TrieNode() : isEndOfWord(false) {}
+};
+
+class Trie {
+private:
+    std::unique_ptr<TrieNode> root;
+
+public:
+    Trie() : root(std::make_unique<TrieNode>()) {}
+
+    // Inserts a word into the trie
+    void insert(const std::string& word) {
+        TrieNode* current = root.get();
+        for (char c : word) {
+            if (current->children.find(c) == current->children.end()) {
+                current->children[c] = std::make_unique<TrieNode>();
+            }
+            current = current->children[c].get();
+        }
+        current->isEndOfWord = true;
+    }
+
+    // Searches for a word in the trie
+    bool search(const std::string& word) const {
+        TrieNode* current = root.get();
+        for (char c : word) {
+            if (current->children.find(c) == current->children.end()) {
+                return false;
+            }
+            current = current->children.at(c).get();
+        }
+        return current != nullptr && current->isEndOfWord;
+    }
+
+    // Checks if any word in the trie starts with the given prefix
+    bool startsWith(const std::string& prefix) const {
+        TrieNode* current = root.get();
+        for (char c : prefix) {
+            if (current->children.find(c) == current->children.end()) {
+                return false;
+            }
+            current = current->children.at(c).get();
+        }
+        return true;
+    }
+};
+
+Use code with caution.
+Example usage for both implementations
+cpp
+
+int main() {
+    // Example using the array-based trie
+    Trie trie_array;
+    trie_array.insert("apple");
+    trie_array.insert("app");
+    std::cout << "Array-based trie:" << std::endl;
+    std::cout << "Search 'apple': " << (trie_array.search("apple") ? "True" : "False") << std::endl;      // True
+    std::cout << "Search 'app': " << (trie_array.search("app") ? "True" : "False") << std::endl;        // True
+    std::cout << "Search 'ap': " << (trie_array.search("ap") ? "True" : "False") << std::endl;          // False
+    std::cout << "StartsWith 'app': " << (trie_array.startsWith("app") ? "True" : "False") << std::endl; // True
+    std::cout << "StartsWith 'appl': " << (trie_array.startsWith("appl") ? "True" : "False") << std::endl; // True
+    std::cout << std::endl;
+    
+    // Example using the unordered_map-based trie
+    Trie trie_map;
+    trie_map.insert("apple");
+    trie_map.insert("app");
+    std::cout << "Unordered_map-based trie:" << std::endl;
+    std::cout << "Search 'apple': " << (trie_map.search("apple") ? "True" : "False") << std::endl;      // True
+    std::cout << "Search 'app': " << (trie_map.search("app") ? "True" : "False") << std::endl;        // True
+    std::cout << "Search 'ap': " << (trie_map.search("ap") ? "True" : "False") << std::endl;          // False
+    std::cout << "StartsWith 'app': " << (trie_map.startsWith("app") ? "True" : "False") << std::endl; // True
+    std::cout << "StartsWith 'appl': " << (trie_map.startsWith("appl") ? "True" : "False") << std::endl; // True
+
+    return 0;
+}

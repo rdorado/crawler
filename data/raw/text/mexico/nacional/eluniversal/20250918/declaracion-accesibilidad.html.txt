@@ -1,0 +1,165 @@
+Declaración de accesibilidad
+MXM
+VIDEOS
+PODCAST
+NEWSLETTERS
+JUEGOS
+CONSULTAS
+×
+Secciones
+El Universal
+Nuestros Sitios
+Multimedia
+Servicios
+Club El Universal
+Experiencias El Universal
+Aviso Oportuno
+Declaración de accesibilidad
+Internet es una herramienta indispensable para combatir la inequidad y
+          para acelerar el desarrollo sostenible, por lo que asegurar el acceso
+          universal a esta herramienta es y seguirá siendo una prioridad para El
+          Universal Compañía Periodística Nacional, S. A. de C. V., con el
+          objetivo de que la información de la web siempre pueda ser consultada
+          de un modo significativo por todos los sectores de la población.
+El sitio de Internet
+www.eluniversal.com.mx
+está construido con el objetivo de facilitar el acceso universal para
+          todas las personas que lo consulten, independientemente de sus capacidades
+          físicas, sensoriales o intelectuales, así como del contexto técnico de
+          su uso (tipo de dispositivo, programa informático, velocidad de la conexión,
+          condiciones ambientales, etc.).
+La accesibilidad web engloba a personas con diferentes discapacidades:
+          visual, auditiva, motora, cognitiva o neurológica, así como a adultos
+          mayores y personas poco familiarizadas con el uso de internet.
+Trabajamos con el objetivo de adaptar el sitio a las recomendaciones
+          del Consorcio Mundial de la Web (W3C). Dichas recomendaciones se
+          establecen en las Pautas de Accesibilidad al Contenido de la Web
+          (WCAG) en su versión 2.0, las cuales son referidas en el Acuerdo por
+          el que se establecen las Disposiciones Generales de Accesibilidad Web
+          que deben observar las dependencias y entidades de la Administración
+          Pública Federal.
+Nombre: El Universal Compañía Periodística Nacional S. A. de C. V.
+          Sitio Web:
+www.eluniversal.com.mx
+Pautas de Accesibilidad:
+•    Las imágenes que transmiten información relevante,
+          cuentan con textos alternativos equivalentes.
+•    Los
+          videos pregrabados ofrecen una descripción textual o auditiva.
+•  
+           Los enlaces, íconos y botones cuentan con texto descriptivo.
+•    El marcado semántico se utiliza apropiadamente.
+•    Los formularios cuentan con descripciones claras.
+•    Los contenidos en movimiento se pueden controlar
+          por el usuario.
+•    El sitio es navegable utilizando
+          el teclado.
+•    Los contrastes de color son adecuados.
+•    La estructura del sitio y sus niveles de encabezados
+          son comprensibles y predecibles.
+•    El sitio es
+          compatible con herramientas de asistencia tecnológica utilizadas por personas
+          con discapacidad.
+•    El sitio es compatible con
+          tecnologías utilizadas por los usuarios, como versiones y tipos de navegadores
+          web (Internet Explorer, Google Chrome, Firefox, Safari, Edge).
+Debido a que es
+www.eluniversal.com.mx
+de amplia cobertura y gradualmente integra los sitios web de las propiedades
+          de El Universal Compañía Periodística Nacional S. A. de C. V., es responsabilidad
+          de éstas cumplir con las pautas de accesibilidad en el contenido de sus
+          sitios web que ya fueron integrados a
+www.eluniversal.com.mx;
+así como los que gradualmente se migrarán a dicho sitio en términos de
+          las disposiciones jurídicas aplicables.
+La pagina principal del portal
+www.eluniversal.com.mx
+cumple con el Estándar AA de Accesibilidad WCAG 2.0, así como las más de
+          5,500 fichas de trámites y servicios publicadas.
+Estándar de Accesibilidad: WCAG 2.0.
+Nivel de conformidad:
+Trabajamos para dar cumplimiento al nivel
+          de conformidad AA de las Pautas de Accesibilidad para el Contenido Web
+          (WCAG) 2.0.
+En la siguiente liga puedes consultar las Pautas de Accesibilidad para
+          el Contenido Web (WCAG) 2.0:.
+http://www.w3.org/TR/2008/REC-WCAG20-20081211/
+Las tecnologías utilizadas compatibles con la accesibilidad de las que
+          se depende para acceder al sitio son: HTML y CSS.
+Contacto:  Si encuentras algún problema o quieres hacer cualquier
+          sugerencia relacionada con la accesibilidad de este sitio web, por
+          favor, contáctanos a través del correo electrónico
+jesus.guerra@eluniversal.com.mx
+Fecha de última actualización de la declaración de
+          accesibilidad:
+11 de marzo de 2019.
+SECCIONES
+Nación
+Corte 2.0
+Mujeres a seguir
+Periodismo de investigación
+El Uni Explica
+Gabinete de Sheinbaum
+Mundo
+Donald Trump
+Metropoli
+Estados
+Narcotráfico
+Opinión
+Cartones
+Economía
+Universal Deportes
+Espectáculos
+Cultura
+Confabulario
+Tendencias
+Ciencia y Salud
+MXM
+Techbit
+Menú
+De última
+Destinos
+Autopistas
+Consultas
+SUPLEMENTOS
+Clase
+Techbit
+Menú
+De Última
+Destinos
+Autopistas
+Tiempo de Relojes
+VERTICALES
+Generación Universitaria
+El Gráfico
+De10sports
+DeDinero
+ViveUSA
+SuMédico
+Aviso Oportuno
+Juegos
+Descubre y Compra
+Pasatiempos
+Obituarios
+LOCALES
+Edomex
+Oaxaca
+Puebla
+Hidalgo
+Querétaro
+San Luis Potosí
+REDES SOCIALES
+SUSCRÍBETE
+Miembro del Grupo de Diarios de América
+NUESTRAS APPS
+Directorio
+Consejo Editorial Consultivo
+Código de ética
+Violencia
+Publicidad
+Aviso de Privacidad
+Historia
+Declaración de Accesibilidad
+Términos y condiciones
+Contacto
+Copyright © Todos los derechos reservados | EL UNIVERSAL, Compañía Periodística Nacional. De no existir previa autorización, queda expresamente prohibida la Publicación, retransmisión, edición y cualquier otro uso de los contenidos

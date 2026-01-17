@@ -1,0 +1,266 @@
+import collections
+from sklearn.linear_model import LogisticRegression
+
+# 1. Prepare training data
+# Using a simplified dataset of (word, tag) pairs for training
+TRAINING_DATA = [
+    ("The", "DT"), ("brown", "JJ"), ("fox", "NN"), ("jumped", "VBD"),
+    ("over", "IN"), ("the", "DT"), ("lazy", "JJ"), ("dog", "NN"),
+    ("and", "CC"), ("the", "DT"), ("red", "JJ"), ("cat", "NN"),
+]
+
+# 2. Define a simple feature extractor
+# This function extracts features for a word at a specific index in a sentence.
+# In a full MaxEnt tagger, these features would be much more extensive.
+def extract_features(sentence, index):
+    word = sentence[index]
+    features = {
+        "word": word,
+        "is_capitalized": word[0].isupper(),
+        "is_all_caps": word.isupper(),
+        "is_ends_in_ing": word.endswith('ing'),
+        "is_ends_in_ed": word.endswith('ed'),
+        "is_first_word": index == 0,
+        "is_last_word": index == len(sentence) - 1,
+    }
+    
+    # Add contextual features
+    if index > 0:
+        features["prev_word"] = sentence[index - 1]
+    if index < len(sentence) - 1:
+        features["next_word"] = sentence[index + 1]
+
+    return features
+
+# 3. Process training data for the classifier
+X_train = []  # Features
+y_train = []  # Labels (tags)
+
+# Create a vocabulary to map features to integer indices
+feature_vocabulary = collections.defaultdict(lambda: len(feature_vocabulary))
+tag_vocabulary = collections.defaultdict(lambda: len(tag_vocabulary))
+
+def featurize(sentence, tag, index, is_training=True):
+    features = extract_features(sentence, index)
+    
+    vector = [0] * len(feature_vocabulary)
+    for feature, value in features.items():
+        feature_key = f"{feature}={value}"
+        if is_training:
+            idx = feature_vocabulary[feature_key]
+        elif feature_key in feature_vocabulary:
+            idx = feature_vocabulary[feature_key]
+        else:
+            continue # Ignore unknown features during inference
+            
+        # Dynamically size vector and set value to 1 for the active feature
+        if idx >= len(vector):
+            vector.extend([0] * (idx - len(vector) + 1))
+        vector[idx] = 1
+        
+    tag_id = tag_vocabulary[tag] if is_training else None
+    
+    return vector, tag_id
+
+# Populate training vectors
+words_and_tags = [(word, tag) for word, tag in TRAINING_DATA]
+sentence = [word for word, tag in TRAINING_DATA]
+
+for i, (word, tag) in enumerate(words_and_tags):
+    feature_vector, tag_id = featurize(sentence, tag, i)
+    X_train.append(feature_vector)
+    y_train.append(tag_id)
+
+# Resize feature vectors to a uniform length based on the final vocabulary size
+final_feature_size = len(feature_vocabulary)
+X_train_final = []
+for vector in X_train:
+    vector.extend([0] * (final_feature_size - len(vector)))
+    X_train_final.append(vector)
+    
+# 4. Train the classifier
+# A logistic regression model is a type of maximum entropy classifier
+classifier = LogisticRegression(max_iter=1000)
+classifier.fit(X_train_final, y_train)
+
+# Create reverse mappings for interpretation
+reverse_tag_map = {v: k for k, v in tag_vocabulary.items()}
+reverse_feature_map = {v: k for k, v in feature_vocabulary.items()}
+
+# 5. Implement the tagger
+def tag_sentence(sentence):
+    tagged_sentence = []
+    
+    # Process and featurize each word in the sentence
+    for i in range(len(sentence)):
+        feature_vector, _ = featurize(sentence, None, i, is_training=False)
+        
+        # Resize feature vectors to match training data dimension
+        feature_vector.extend([0] * (final_feature_size - len(feature_vector)))
+
+        # Predict the tag using the trained model
+        predicted_tag_id = classifier.predict([feature_vector])[0]
+        predicted_tag = reverse_tag_map.get(predicted_tag_id)
+        
+        tagged_sentence.append((sentence[i], predicted_tag))
+        
+    return tagged_sentence
+
+# 6. Test the tagger
+test_sentence = ["The", "quick", "red", "cat", "jumped"]
+tagged_result = tag_sentence(test_sentence)
+
+# For comparison
+expected_result = [
+    ("The", "DT"), # Correctly tagged
+    ("quick", None), # Unknown word, no strong features
+    ("red", "JJ"), # Learns from "red cat" similar to "lazy dog"
+    ("cat", "NN"), # Learns from "red cat" similar to "lazy dog"
+    ("jumped", "VBD") # Correctly tagged
+]
+
+print("Tagged result:", tagged_result)
+print("Expected result:", expected_result)
+
+
+#include <iostream>
+#include <vector>
+#include <string>
+#include <map>
+#include <cmath>
+
+// Define a simple feature extractor
+// In a real implementation, this would be more robust.
+class FeatureExtractor {
+public:
+    std::map<std::string, bool> extract(const std::vector<std::string>& sentence, int index) {
+        std::map<std::string, bool> features;
+        std::string word = sentence[index];
+
+        features["word=" + word] = true;
+        features["is_capitalized=" + std::to_string(isupper(word[0]))] = true;
+        features["ends_in_ed=" + std::to_string(word.size() > 2 && word.substr(word.size() - 2) == "ed")] = true;
+
+        if (index > 0) {
+            features["prev_word=" + sentence[index - 1]] = true;
+        }
+        if (index < sentence.size() - 1) {
+            features["next_word=" + sentence[index + 1]] = true;
+        }
+        
+        return features;
+    }
+};
+
+// Define a simplified MaxEnt model
+// For a real-world application, a full-fledged training algorithm would be needed.
+class MaxEntModel {
+private:
+    std::map<std::string, double> feature_weights;
+    std::vector<std::string> possible_tags = {"DT", "JJ", "NN", "VBD"};
+
+public:
+    // This is a simplified training step with hardcoded weights for demonstration.
+    // In a real implementation, these weights would be learned from a corpus.
+    void train_with_hardcoded_weights() {
+        // "The" is often a determiner (DT)
+        feature_weights["word=The:DT"] = 1.5; 
+        // "brown", "lazy" are adjectives (JJ)
+        feature_weights["next_word=fox:JJ"] = 1.0; 
+        feature_weights["next_word=dog:JJ"] = 1.0;
+        // "fox", "dog", "cat" are nouns (NN)
+        feature_weights["word=fox:NN"] = 1.5;
+        feature_weights["word=dog:NN"] = 1.5;
+        feature_weights["word=cat:NN"] = 1.5;
+        // Words ending in "-ed" are often past-tense verbs (VBD)
+        feature_weights["ends_in_ed=1:VBD"] = 2.0; 
+        // Unknown words default to noun (NN)
+        feature_weights["default:NN"] = 0.5;
+    }
+
+    std::map<std::string, double> predict_probabilities(const std::map<std::string, bool>& features) {
+        std::map<std::string, double> scores;
+        
+        double total_score = 0.0;
+        for (const auto& tag : possible_tags) {
+            double tag_score = 0.0;
+
+            // Compute score for each possible tag based on active features
+            for (const auto& feature_pair : features) {
+                if (feature_pair.second) { // If feature is active
+                    std::string feature_key = feature_pair.first + ":" + tag;
+                    if (feature_weights.count(feature_key)) {
+                        tag_score += feature_weights[feature_key];
+                    }
+                }
+            }
+            // Add a default score for unknown words/features
+            if (feature_weights.count("default:" + tag)) {
+                tag_score += feature_weights["default:" + tag];
+            }
+            
+            scores[tag] = exp(tag_score);
+            total_score += scores[tag];
+        }
+
+        // Normalize scores to get a probability distribution
+        for (auto& score_pair : scores) {
+            if (total_score > 0) {
+                score_pair.second /= total_score;
+            }
+        }
+        
+        return scores;
+    }
+};
+
+// Main tagger class
+class SimpleMaxEntTagger {
+private:
+    FeatureExtractor feature_extractor;
+    MaxEntModel model;
+
+public:
+    SimpleMaxEntTagger() {
+        model.train_with_hardcoded_weights();
+    }
+
+    std::vector<std::pair<std::string, std::string>> tag_sentence(const std::vector<std::string>& sentence) {
+        std::vector<std::pair<std::string, std::string>> tagged_sentence;
+
+        for (int i = 0; i < sentence.size(); ++i) {
+            // 1. Extract features for the current word
+            std::map<std::string, bool> features = feature_extractor.extract(sentence, i);
+
+            // 2. Predict probabilities using the model
+            std::map<std::string, double> probabilities = model.predict_probabilities(features);
+
+            // 3. Find the tag with the highest probability
+            std::string best_tag = "";
+            double max_prob = -1.0;
+            for (const auto& prob_pair : probabilities) {
+                if (prob_pair.second > max_prob) {
+                    max_prob = prob_pair.second;
+                    best_tag = prob_pair.first;
+                }
+            }
+            tagged_sentence.push_back({sentence[i], best_tag});
+        }
+        return tagged_sentence;
+    }
+};
+
+// Main function to run the tagger
+int main() {
+    SimpleMaxEntTagger tagger;
+    std::vector<std::string> sentence = {"The", "quick", "brown", "fox", "jumped"};
+
+    std::vector<std::pair<std::string, std::string>> result = tagger.tag_sentence(sentence);
+
+    for (const auto& pair : result) {
+        std::cout << pair.first << "/" << pair.second << " ";
+    }
+    std::cout << std::endl;
+    
+    return 0;
+}
